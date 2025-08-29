@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SehatGo Pro</title>
+  <style>
+    :root {
+      --primary: #3bb78f;
+      --secondary: #f9f9f9;
+      --dark: #333;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--secondary);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    nav {
+  background-color: #8BC34A;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.logo span {
+  font-size: 24px;
+  font-weight: bold;
+  color: #37474F;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #37474F;
+  position: relative;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+  color: #FFA000;
+}
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      background-image: url('../assets/sayuran.png');
+      background-size: cover;
+      background-position: center;
+      background-color: var(--primary);
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    }
+    .project-logo {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .project-logo img {
+      width: 80%;
+      height: auto;
+    }
+    section {
+      margin: 40px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      padding: 15px;
+      border-left: 4px solid var(--primary);
+      background-color: var(--secondary);
+    }
+    .diagrams {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .diagram {
+      flex: 1;
+      min-width: 300px;
+      background: var(--secondary);
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .diagram img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #ddd;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tech-item {
+      background: var(--primary);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--dark);
+      color: white;
+    }
+    @media (max-width: 768px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .menu-icon {
+    display: block;
+  }
+  #menu-toggle {
+    display: none;
+  }
+  .nav-links {
+    position: absolute;
+    top: 60px; 
+    left: 0;
+    right: 0;
+    background-color: #8BC34A;
+    flex-direction: column;
+    width: 100%;
+    display: none; 
+    padding: 10px 0;
+    padding: 20px 40px;
+    border-radius: 8px;
+  }
+
+  .nav-links li {
+    margin: 10px 0;
+    margin-left: 0;
+  }
+
+  #menu-toggle:checked ~ ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+  }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="../assets/food-logo.png" alt="Logo Restoku">
+      <span>Restoku</span>
+    </div>
+    <input type="checkbox" id="menu-toggle" class="menu-icon">
+    <label for="menu-toggle" class="menu-icon checkbox">&#9776;</label>
+    <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="project-logo">
+      <img src="../assets/sehatGo.png" alt="">
+    </div>
+    <h1>SehatGo Pro</h1>
+    <p>Layanan pesan-antar makanan sehat berbasis teknologi</p>
+  </header>
+
+  <div class="container">
+    <section id="description">
+      <h2>Deskripsi Aplikasi</h2>
+      <p>SehatGo Pro adalah platform inovatif yang menghubungkan konsumen dengan makanan sehat berkualitas tinggi. Aplikasi ini memungkinkan pengguna memesan paket makanan bergizi yang disesuaikan dengan kebutuhan diet mereka, dengan fitur pelacakan real-time dan informasi nutrisi lengkap.</p>
+    </section>
+
+    <section id="features">
+      <h2>Keunggulan Aplikasi</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Pelacakan Real-Time</h3>
+          <p>Fitur GPS canggih memungkinkan pengguna melacak lokasi pengiriman makanan secara real-time dengan akurasi tinggi.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Analisis Nutrisi Otomatis</h3>
+          <p>Setiap menu dilengkapi dengan informasi nutrisi lengkap yang dihitung secara otomatis oleh sistem kami.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Rekomendasi Personalisasi</h3>
+          <p>AI kami menganalisis preferensi dan kebutuhan diet pengguna untuk memberikan rekomendasi menu yang tepat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagrams">
+      <h2>Diagram Sistem</h2>
+      <div class="diagrams">
+        <div class="diagram">
+          <h3>Flowchart Aplikasi</h3>
+          <img src="../assets/sehat_go.png" alt="Flowchart SehatGo Pro">
+        </div>
+        <div class="diagram">
+          <h3>Entity Relationship Diagram</h3>
+          <img src="../assets/ERD_sehatgo.png" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section id="technology">
+      <h2>Teknologi yang Digunakan</h2>
+      <div class="tech-stack">
+        <span class="tech-item">React.js</span>
+        <span class="tech-item">Node.js</span>
+        <span class="tech-item">Express</span>
+        <span class="tech-item">PostgreSQL</span>
+        <span class="tech-item">MongoDB</span>
+        <span class="tech-item">Redis</span>
+        <span class="tech-item">Google Maps API</span>
+        <span class="tech-item">Firebase</span>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Restoku. Seluruh hak cipta dilindungi.</p>
+  </footer>
+</body>
+</html>
