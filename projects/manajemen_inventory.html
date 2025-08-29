@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Manajemen Inventori untuk Restoran | Restoku</title>
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --secondary: #f9f9f9;
+      --dark: #333;
+      --accent: #FFA000;
+      --success: #8BC34A;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--secondary);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    nav {
+      background-color: var(--success);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #37474F;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      margin-left: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #37474F;
+      position: relative;
+      font-weight: 500;
+      padding: 5px 0;
+    }
+
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--accent);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 50px 0;
+      text-align: center;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    }
+    
+    .project-logo {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 10px;
+    }
+    
+    .project-logo img {
+      width: 80%;
+      height: auto;
+    }
+    
+    section {
+      margin: 40px 0;
+      padding: 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    h2 {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+      margin-top: 0;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .feature-card {
+      padding: 20px;
+      border-left: 4px solid var(--primary);
+      background-color: var(--secondary);
+      border-radius: 4px;
+      transition: transform 0.3s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .diagrams {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    
+    .diagram {
+      flex: 1;
+      min-width: 300px;
+      background: var(--secondary);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .diagram img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .tech-item {
+      background: var(--primary);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+    
+    .tech-item:hover {
+      background: #3a7ac8;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: var(--dark);
+      color: white;
+      margin-top: 40px;
+    }
+    
+    @media (max-width: 768px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+      
+      #menu-toggle {
+        display: none;
+      }
+      
+      .nav-links {
+        position: absolute;
+        top: 60px; 
+        left: 0;
+        right: 0;
+        background-color: var(--success);
+        flex-direction: column;
+        width: 100%;
+        display: none; 
+        padding: 10px 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-links li {
+        margin: 10px 0;
+        margin-left: 0;
+        text-align: center;
+      }
+
+      #menu-toggle:checked ~ ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+      
+      section {
+        padding: 20px;
+      }
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    
+    .btn:hover {
+      background: #e69100;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <img src="../assets/food-logo.png" alt="Logo Restoku">
+      <span>Restoku</span>
+    </div>
+    <input type="checkbox" id="menu-toggle" class="menu-icon">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+    <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="project-logo">
+      <img src="../assets/manajemen_inventori_logo.png" alt="Sistem Manajemen Inventori Restoku Logo">
+    </div>
+    <h1>Sistem Manajemen Inventori untuk Restoran</h1>
+    <p>Pantau stok bahan makanan, terima notifikasi saat hampir habis, dan minimalkan pemborosan dengan sistem prediktif kami</p>
+    <a href="#demo" class="btn">Lihat Demo</a>
+  </header>
+
+  <div class="container">
+    <section id="description">
+      <h2>Tentang Sistem Manajemen Inventori Restoku</h2>
+      <p>Sistem Manajemen Inventori modern dari Restoku dirancang khusus untuk memenuhi kebutuhan operasional restoran. Dengan antarmuka yang intuitif dan fitur prediktif, sistem ini membantu Anda mengelola stok bahan makanan, memprediksi kebutuhan inventori, dan mengurangi pemborosan secara signifikan.</p>
+      <p>Dengan sistem kami, Anda dapat mengoptimalkan pengelolaan inventori, meminimalkan kelebihan stok, dan mengambil keputusan pembelian yang lebih baik berdasarkan data real-time dan prediktif.</p>
+    </section>
+
+    <section id="features">
+      <h2>Fitur Unggulan</h2>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Pelacakan Stok Real-time</h3>
+          <p>Pantau tingkat stok semua bahan makanan secara real-time dengan antarmuka yang intuitif dan mudah digunakan.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Notifikasi Stok Hampir Habis</h3>
+          <p>Terima peringatan otomatis ketika stok bahan makanan mendekati titik pemesanan ulang untuk mencegah kehabisan.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Prediksi Kebutuhan Inventori</h3>
+          <p>Gunakan algoritma prediktif kami untuk memperkirakan kebutuhan bahan makanan berdasarkan data historis dan tren musiman.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Minimalkan Pemborosan</h3>
+          <p>Identifikasi bahan makanan yang mendekati kadaluarsa dan terima siniar penggunaan untuk meminimalkan pemborosan.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Manajemen Pemasok</h3>
+          <p>Kelola informasi pemasok, catat harga, dan bandingkan penawaran untuk pengadaan bahan makanan yang optimal.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Laporan dan Analitik</h3>
+          <p>Hasilkan laporan penggunaan bahan, analisis pemborosan, dan rekomendasi pengoptimalan inventori.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagrams">
+      <h2>Diagram Sistem</h2>
+      <div class="diagrams">
+        <div class="diagram">
+          <h3>Alur Manajemen Inventori</h3>
+          <img src="../assets/flowchart_manajemen_inventori.png" alt="Flowchart Manajemen Inventori Restoku">
+        </div>
+        <div class="diagram">
+          <h3>Entity Relationship Diagram</h3>
+          <img src="../assets/ERD_manajemen_inventori.png" alt="ERD Manajemen Inventori Restoku">
+        </div>
+      </div>
+    </section>
+
+    <section id="technology">
+      <h2>Teknologi yang Digunakan</h2>
+      <div class="tech-stack">
+        <span class="tech-item">React.js</span>
+        <span class="tech-item">Node.js</span>
+        <span class="tech-item">Express.js</span>
+        <span class="tech-item">PostgreSQL</span>
+        <span class="tech-item">Machine Learning</span>
+        <span class="tech-item">Redis</span>
+        <span class="tech-item">JWT</span>
+        <span class="tech-item">RESTful API</span>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2>Demo Sistem</h2>
+      <p>Ingin melihat sistem kami beraksi? Hubungi kami untuk jadwalkan demo gratis dan konsultasi tanpa kewajiban. Tim kami akan dengan senang hati menunjukkan bagaimana Sistem Manajemen Inventori Restoku dapat membantu bisnis restoran Anda mengoptimalkan pengelolaan bahan makanan dan mengurangi pemborosan.</p>
+      <a href="#kontak" class="btn">Jadwalkan Demo</a>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Restoku. Seluruh hak cipta dilindungi.</p>
+  </footer>
+</body>
+</html>

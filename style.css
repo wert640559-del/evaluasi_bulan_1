@@ -144,6 +144,29 @@ text-shadow: #333;
   color: #37474F;
 }
 
+/* Stats Section */
+    .stats {
+      background-color: var(--primary-dark);
+      color: var(--white);
+      text-align: center;
+    }
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+    
+    .stat-item {
+      padding: 20px;
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
 /* Proyek */
 .proyek {
   padding: 50px 20px;
